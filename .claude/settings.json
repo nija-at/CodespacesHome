@@ -8,6 +8,7 @@
   "effortLevel": "medium",
   "remoteControlAtStartup": false,
   "enabledPlugins": {
-    "frontend-design@claude-plugins-official": false
+    "frontend-design@claude-plugins-official": false,
+    "cc-plugin-you-should-know@builtin": true
   }
 }

@@ -248,6 +248,9 @@ step_settings() {
 # Enablement is opt-in and handled separately: this repo's settings.json sets a
 # global default of `false` for each installed plugin, and individual project
 # repos flip the ones they want to `true` in their own .claude/settings.json.
+# Exception: built-in plugins (`<name>@builtin`, shipped inside the claude
+# binary) need no install step here; ones wanted everywhere are set to `true`
+# directly in this repo's settings.json (e.g. cc-plugin-you-should-know).
 # Idempotent: `marketplace add` no-ops if already declared, and `install`
 # no-ops if the plugin is already present.
 step_plugins() {
