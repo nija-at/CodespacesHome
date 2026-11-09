@@ -10,5 +10,11 @@
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": false,
     "cc-plugin-you-should-know@builtin": true
+  },
+  "permissions": {
+    "allow": [
+      "Read(//tmp/**)",
+      "Edit(//tmp/**)"
+    ]
   }
 }
