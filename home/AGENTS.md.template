@@ -47,8 +47,11 @@ two consequences that are easy to trip over:
   comment and editing a PR title/description, because a PR lives in its *base*
   repo — so a fork-based contribution can't be commented on or edited with this
   token even though the PR head is the user's fork.
-- The token never carries the `workflow` scope, so even on the user's own repos
-  a push that touches `.github/workflows/**` is rejected.
+- By default the token can't push changes to `.github/workflows/**` or trigger
+  runs (`gh workflow run`), even on the user's own repos. A project grants these
+  with `workflows: write` and `actions: write` under
+  `customizations.codespaces.repositories` in its `devcontainer.json`; grants
+  apply only to Codespaces created after the change.
 
 Because of this, **do not attempt to post a PR/issue comment or edit a PR title
 or description yourself** — it will usually fail, and even when it wouldn't, the
